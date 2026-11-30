@@ -101,5 +101,13 @@
       "ns1.desec.io",
       "ns2.desec.org"
     ]
+  },
+  {
+    "subdomain": "tortuguita-tunel",
+    "owner": "charlymk1122",
+    "ns": [
+      "ns1.31.25.10.28.nip.io",
+      "ns2.31.25.10.28.nip.io"
+    ]
   }
 ]
