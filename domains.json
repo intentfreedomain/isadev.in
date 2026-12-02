@@ -101,5 +101,13 @@
       "ns1.desec.io",
       "ns2.desec.org"
     ]
+  },
+  {
+    "subdomain": "chel",
+    "owner": "TheVictimZ",
+    "ns": [
+      "ns1.dnshe.org",
+      "ns2.dnshe.org"
+    ]
   }
 ]
