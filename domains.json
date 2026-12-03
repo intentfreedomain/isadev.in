@@ -8,7 +8,7 @@
     ]
   },
   {
-   "subdomain": "1224huangjin",
+    "subdomain": "1224huangjin",
     "owner": "1224huangjin",
     "ns": [
       "dns1.int.yt",
@@ -16,7 +16,7 @@
     ]
   },
   {
-   "subdomain": "intent",
+    "subdomain": "intent",
     "owner": "gamming-service089",
     "ns": [
       "dns1.int.yt",
@@ -24,21 +24,21 @@
     ]
   },
   {
-  "subdomain": "sreervaj",
-  "owner": "gamming-service",
-  "ns": [
-    "dns1.int.yt",
-    "dns2.int.yt",
-    "dns3.int.yt",
-    "dns4.int.yt"
+    "subdomain": "sreervaj",
+    "owner": "gamming-service",
+    "ns": [
+      "dns1.int.yt",
+      "dns2.int.yt",
+      "dns3.int.yt",
+      "dns4.int.yt"
     ]
   },
   {
-  "subdomain": "test01",
-  "owner": "gamming-service",
-  "ns": [
-    "dns1.int.yt",
-    "dns2.int.yt"
+    "subdomain": "test01",
+    "owner": "gamming-service",
+    "ns": [
+      "dns1.int.yt",
+      "dns2.int.yt"
     ]
   },
   {
@@ -53,13 +53,13 @@
     ]
   },
   {
-  "subdomain": "antidote",
-  "owner": "AntiDoteMA",
-  "ns": [
-    "freedns1.registrar-servers.com",
-    "freedns2.registrar-servers.com",
-    "freedns3.registrar-servers.com",
-    "freedns4.registrar-servers.com"
+    "subdomain": "antidote",
+    "owner": "AntiDoteMA",
+    "ns": [
+      "freedns1.registrar-servers.com",
+      "freedns2.registrar-servers.com",
+      "freedns3.registrar-servers.com",
+      "freedns4.registrar-servers.com"
     ]
   },
   {
@@ -84,7 +84,7 @@
       "ns5.he.net"
     ]
   },
-   {
+  {
     "subdomain": "sreep",
     "owner": "gamming-service089",
     "ns": [
@@ -108,6 +108,16 @@
     "ns": [
       "ns1.dnshe.org",
       "ns2.dnshe.org"
+    ]
+  },
+  {
+    "subdomain": "vijaybheda",
+    "owner": "vijaybheda",
+    "ns": [
+      "dns1.int.yt",
+      "dns2.int.yt",
+      "dns3.int.yt",
+      "dns4.int.yt"
     ]
   }
 ]
