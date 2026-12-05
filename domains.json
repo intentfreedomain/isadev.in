@@ -109,5 +109,12 @@
       "ns1.dnshe.org",
       "ns2.dnshe.org"
     ]
+  },
+  {
+    "subdomain": "kaistyle",
+    "owner": "W714141854",
+    "ns": [
+      "kaistylens.us.ci"
+    ]
   }
 ]
