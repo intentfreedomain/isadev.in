@@ -116,5 +116,15 @@
     "ns": [
       "kaistylens.us.ci"
     ]
+  },
+  {
+    "subdomain": "moltherm",
+    "owner": "mridun-gupta",
+    "ns": [
+      "ns1.hostry.com",
+      "ns2.hostry.com",
+      "ns3.hostry.com",
+      "ns4.hostry.com"
+    ]
   }
 ]
