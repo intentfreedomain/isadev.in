@@ -117,7 +117,7 @@
       "kaistylens.us.ci"
     ]
   },
-  {
+      {
     "subdomain": "moltherm",
     "owner": "mridun-gupta",
     "ns": [
@@ -125,6 +125,13 @@
       "ns2.hostry.com",
       "ns3.hostry.com",
       "ns4.hostry.com"
+    ]
+  },
+  {
+    "subdomain": "titobom84",
+    "owner": "titobom84-dev",
+    "ns": [
+      "196-1-221-202.sslip.io"
     ]
   }
 ]
