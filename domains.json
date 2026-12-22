@@ -1,4 +1,5 @@
 [
+  {"subdomain": "yuvistack", "owner": "Yuvibhatkar702", "ns": ["ns1.desec.io", "ns2.desec.org"]},
   {
     "subdomain": "example",
     "owner": "yourgithubusername",
