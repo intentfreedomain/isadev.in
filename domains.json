@@ -1,10 +1,10 @@
 [
   {
-    "subdomain": "example",
-    "owner": "yourgithubusername",
+    "subdomain": "obito",
+    "owner": "Kakashi",
     "ns": [
-      "ns1.yourdomain.com",
-      "ns2.yourdomain.com"
+      "ns1.kakashi.com",
+      "ns2.kakashi.com"
     ]
   },
   {
