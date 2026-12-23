@@ -138,6 +138,13 @@
       "dns4.int.yt"
     ]
   }
-
-  
+,
+  {
+    "subdomain": "velmora",
+    "owner": "nguyenhaivn",
+    "ns": [
+      "ns1.desec.io",
+      "ns2.desec.org"
+    ]
+  }
 ]
