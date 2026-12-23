@@ -127,8 +127,7 @@
       "ns4.hostry.com"
     ]
   },
-
-    {
+  {
     "subdomain": "jayanta",
     "owner": "itdev2027",
     "ns": [
@@ -137,7 +136,15 @@
       "dns3.int.yt",
       "dns4.int.yt"
     ]
+  },
+  {
+    "subdomain": "soushiyanspro",
+    "owner": "SoushiyansPro",
+    "ns": [
+      "ns71.cloudns.net",
+      "ns72.cloudns.com",
+      "ns73.cloudns.net",
+      "ns74.cloudns.uk"
+    ]
   }
-
-  
 ]
