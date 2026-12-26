@@ -20,6 +20,7 @@ DOMAINS_FILE = "domains.json"
 GH_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 REPO = os.environ.get("GITHUB_REPOSITORY", "")
 PR_NUMBER = os.environ.get("PR_NUMBER", "")
+PR_AUTHOR = os.environ.get("PR_AUTHOR", "")
 
 SUBDOMAIN_RE = re.compile(r"^[a-z0-9]([a-z0-9\-]{0,61}[a-z0-9])?$")
 NS_RE = re.compile(r"^[a-z0-9]([a-z0-9\-\.]{0,253}[a-z0-9])?$", re.IGNORECASE)
@@ -140,21 +141,55 @@ def main():
     # Identify new additions
     new_entries = [e for e in pr if isinstance(e, dict) and e.get("subdomain", "").lower() not in base_subs]
 
-    if len(new_entries) == 0:
-        msg = "❌ No new domain entry found in `domains.json`. Please add your entry to the list."
+    # Existing entries must not be altered in a registration PR either.
+    base_map_all = {e.get("subdomain", "").lower(): e for e in base if isinstance(e, dict)}
+    altered = [e.get("subdomain", "") for e in pr if isinstance(e, dict)
+               and e.get("subdomain", "").lower() in base_map_all
+               and e != base_map_all[e.get("subdomain", "").lower()]]
+    if new_entries and altered:
+        msg = f"❌ Existing entries were modified: `{', '.join(altered)}`. Submit modifications in a separate PR."
         print(msg, file=sys.stderr)
         gh_comment(msg)
         gh_close()
         sys.exit(1)
 
-    if len(new_entries) > 1:
+    is_update = False
+    if len(new_entries) == 0:
+        # Modification PR: exactly one existing entry changed, owner unchanged,
+        # and the PR author must be that owner (only NS may change).
+        base_map = {e.get("subdomain", "").lower(): e for e in base if isinstance(e, dict)}
+        changed = [e for e in pr if isinstance(e, dict)
+                   and e.get("subdomain", "").lower() in base_map
+                   and e != base_map[e.get("subdomain", "").lower()]]
+        if len(changed) != 1:
+            msg = "❌ No new or changed domain entry found in `domains.json`. Add your entry, or modify only your own existing entry."
+            print(msg, file=sys.stderr)
+            gh_comment(msg)
+            gh_close()
+            sys.exit(1)
+        entry = changed[0]
+        old = base_map[entry.get("subdomain", "").lower()]
+        if entry.get("owner") != old.get("owner"):
+            msg = "❌ You cannot change the owner of an existing domain."
+            print(msg, file=sys.stderr)
+            gh_comment(msg)
+            gh_close()
+            sys.exit(1)
+        if PR_AUTHOR and entry.get("owner", "").lower() != PR_AUTHOR.lower():
+            msg = "❌ You can only modify your own domain entry."
+            print(msg, file=sys.stderr)
+            gh_comment(msg)
+            gh_close()
+            sys.exit(1)
+        is_update = True
+    elif len(new_entries) > 1:
         msg = f"❌ Please submit only 1 subdomain per PR (found {len(new_entries)} new entries)."
         print(msg, file=sys.stderr)
         gh_comment(msg)
         gh_close()
         sys.exit(1)
-
-    entry = new_entries[0]
+    else:
+        entry = new_entries[0]
     subdomain = entry.get("subdomain", "")
     owner = entry.get("owner", "")
     ns_list = entry.get("ns", [])
@@ -203,15 +238,15 @@ def main():
 
     gh_label("pending review")
     gh_comment(
-        f"✅ **`{full_domain}` is available!**\n\n"
+        f"✅ **`{full_domain}` {'updated' if is_update else 'is available'}!**\n\n"
         f"| Field | Value |\n"
         f"| :--- | :--- |\n"
         f"| **Domain** | `{full_domain}` |\n"
         f"| **Owner** | [@{owner}](https://github.com/{owner}) |\n"
         f"| **Nameservers** | {ns_display} |\n\n"
-        "Your PR is queued for maintainer merge. Once merged, DNS records will be added automatically."
+        "Your PR is queued for maintainer merge. Once merged, DNS records will be updated automatically."
     )
-    print(f"Validation successful: {full_domain} is available.")
+    print(f"Validation successful: {full_domain} {'updated' if is_update else 'is available'}.")
 
 
 if __name__ == "__main__":
