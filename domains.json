@@ -131,8 +131,8 @@
     "subdomain": "jayanta",
     "owner": "itdev2027",
     "ns": [
-      "ns1.desec.io",
-      "ns2.desec.org"
+      "ns2.desec.org",
+      "ns1.desec.io"
     ]
   },
 
